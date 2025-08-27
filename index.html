@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exam Eligibility Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef3f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 320px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0 20px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Exam Eligibility Checker</h1>
+
+    <label for="attendance">Attendance (%):</label>
+    <input type="number" id="attendance" placeholder="e.g., 80" />
+
+    <label for="marks">Internal Marks:</label>
+    <input type="number" id="marks" placeholder="e.g., 25" />
+
+    <button onclick="checkEligibility()">Check Eligibility</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkEligibility() {
+      const attendance = parseFloat(document.getElementById("attendance").value);
+      const marks = parseFloat(document.getElementById("marks").value);
+      const result = document.getElementById("result");
+
+      if (isNaN(attendance) || isNaN(marks)) {
+        result.textContent = "Please enter valid numbers.";
+        result.style.color = "black";
+        return;
+      }
+
+      if (attendance >= 75 && marks >= 20) {
+        result.textContent = "Eligible for the exam.";
+        result.style.color = "green";
+      } else {
+        result.textContent = "Not eligible for the exam.";
+        result.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
